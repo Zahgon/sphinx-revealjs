@@ -27,40 +27,16 @@ class RevealjsNotes(BaseAdmonition, SphinxDirective):  # noqa: D101
     node_class = revealjs_notes
 
     def run(self):  # noqa: D102
-        (node,) = super().run()
-        if isinstance(node, (nodes.system_message, revealjs_notes)):
-            return [node]
+        pass
 
 
 def visit_revealjs_notes(self: HTML5Translator, node: revealjs_notes):  # noqa: D103
-    if not isinstance(self.builder, RevealjsHTMLBuilder):
-        self.visit_admonition(node)
-        return
-    self.body.append(f'<aside class="notes">{html.escape(node.astext())}</aside>')
-    raise nodes.SkipNode
+    pass
 
 
 def depart_revaljs_notes(self: HTML5Translator, node: revealjs_notes):  # noqa: D103
-    if not isinstance(self.builder, RevealjsHTMLBuilder):
-        self.depart_admonition(node)
-        return
+    pass
 
 
 def setup(app: Sphinx):  # noqa: D103
-    app.add_node(
-        revealjs_notes,
-        html=(visit_revealjs_notes, depart_revaljs_notes),
-        latex=(not_write, not_write),
-        text=(not_write, not_write),
-        man=(not_write, not_write),
-        texinfo=(not_write, not_write),
-        revealjs=(visit_revealjs_notes, depart_revaljs_notes),
-        dirrevealjs=(visit_revealjs_notes, depart_revaljs_notes),
-    )
-    app.add_directive("revealjs-notes", RevealjsNotes)
-    app.add_config_value("revealjs_notes_from_comments", False, "env")
-    return {
-        "version": __version__,
-        "env_version": 2,
-        "parallel_read_safe": True,
-    }
+    pass

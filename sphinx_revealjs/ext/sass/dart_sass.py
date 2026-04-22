@@ -48,22 +48,22 @@ class Release:
     @property
     def archive_url(self) -> str:
         """Retrieve URL for archive of GitHub Releases."""
-        return f"https://github.com/sass/dart-sass/releases/download/{self.version}/dart-sass-{self.version}-{self.os}-{self.arch}.{self.archive_ext}"
+        pass
 
     @property
     def archive_format(self) -> str:
         """String of ``shutil.unpack_archive``."""
-        return "zip" if self.os == "windows" else "gztar"
+        pass
 
     @property
     def archive_ext(self) -> str:
         """File format as extension."""
-        return "zip" if self.os == "windows" else "tar.gz"
+        pass
 
     @property
     def exec_ext(self) -> str:
         """Extension of executable file."""
-        return ".bat" if self.os == "windows" else ""
+        pass
 
 
 def resolve_os() -> OS_NAME:

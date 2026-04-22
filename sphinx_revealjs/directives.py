@@ -106,43 +106,21 @@ def inject_children(
     node: Union[revealjs_section, revealjs_break, revealjs_vertical],
 ) -> Union[revealjs_section, revealjs_break, revealjs_vertical]:
     """Inject extra nodes as children."""
-
-    def _configure_local_image(node, uri):
-        if any([uri.startswith(p) for p in ("//", "http://", "https://")]):
-            return
-        child = nodes.image(uri=uri)
-        node.append(child)
-
-    if "data-background-image" in node.attributes:
-        _configure_local_image(node, node.attributes["data-background-image"])
-    if "data-background-video" in node.attributes:
-        _configure_local_image(node, node.attributes["data-background-video"])
-    if "data-background-iframe" in node.attributes:
-        _configure_local_image(node, node.attributes["data-background-iframe"])
-
-    return node
+    pass
 
 
 class RevealjsVertical(Directive):  # noqa: D101
     option_spec = RevealjsSectionAttributes(**REVEALJS_SECTION_ATTRIBUTES)
 
     def run(self):  # noqa: D102
-        node = revealjs_vertical()
-        node.attributes.update(self.options)
-        return [
-            inject_children(node),
-        ]
+        pass
 
 
 class RevealjsSection(Directive):  # noqa: D101
     option_spec = RevealjsSectionAttributes(**REVEALJS_SECTION_ATTRIBUTES)
 
     def run(self):  # noqa: D102
-        node = revealjs_section()
-        node.attributes.update(self.options)
-        return [
-            inject_children(node),
-        ]
+        pass
 
 
 class RevealjsBreak(Directive):  # noqa: D101
@@ -153,11 +131,7 @@ class RevealjsBreak(Directive):  # noqa: D101
     )
 
     def run(self):  # noqa: D102
-        node = revealjs_break()
-        node.attributes.update(self.options)
-        return [
-            inject_children(node),
-        ]
+        pass
 
 
 class RevealjsSlide(Directive):  # noqa: D101
@@ -172,14 +146,7 @@ class RevealjsSlide(Directive):  # noqa: D101
 
     def run(self):  # noqa: D102
         # TODO: Remove it next breaking changes.
-        if "google_font" in self.options:
-            logger.warning("DEPRECATED: 'google_font' is not working already.")
-        node = revealjs_slide()
-        node.attributes.update(self.options)
-        node.content = "\n".join(self.content or [])
-        return [
-            node,
-        ]
+        pass
 
 
 class RevealjsFragments(Directive):  # noqa: D101
@@ -190,20 +157,4 @@ class RevealjsFragments(Directive):  # noqa: D101
     }
 
     def run(self):  # noqa: D102
-        node = revealjs_fragments()
-        if self.content:
-            self.state.nested_parse(self.content, self.content_offset, node)
-        # TODO: Parameter ?
-        for child in node.children:
-            if not isinstance(child, Sequential):
-                child["classes"].append("fragment")
-                if "custom-effect" in self.options:
-                    child["classes"] += ["custom", self.options["custom-effect"]]
-                continue
-            for c in child:
-                c["classes"].append("fragment")
-                if "custom-effect" in self.options:
-                    c["classes"] += ["custom", self.options["custom-effect"]]
-        return [
-            node,
-        ]
+        pass

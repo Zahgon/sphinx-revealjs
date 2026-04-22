@@ -72,107 +72,42 @@ class RevealjsSlideTranslator(HTML5Translator):
         - Find first ``revealjs_section`` node and build attributes string.
         - When enter next section, nest level.
         """
-        self.section_level += 1
-        if self.section_level >= 4:
-            return
-        idx = node.first_child_matching_class(revealjs_section)
-        attrs = ""
-        if idx is not None:
-            attrs = build_attributes_str(node.children[idx], self.builder)  # type: ignore[arg-type]
-
-        if node.attributes.get("ids") and self.config.revealjs_use_section_ids:
-            attrs += ' id="{}"'.format(node.attributes["ids"][-1])
-
-        if self._nest_step > 0:
-            self.body.append("</section>\n" * self._nest_step)
-            self._nest_step = 0
-        if self.section_level == 1:
-            self._nest_step = 2
-            s_idx = node.first_child_matching_class(revealjs_slide)
-            self.builder.revealjs_slide = (  # type: ignore[attr-defined]
-                None if s_idx is None else node.children[s_idx]
-            )
-        elif self.section_level == 2:
-            self._nest_step = 1
-
-        if self._nest_step > 0:
-            v_idx = node.first_child_matching_class(revealjs_vertical)
-            v_attrs = (
-                ""
-                if v_idx is None
-                else build_attributes_str(node.children[v_idx], self.builder)  # type: ignore[arg-type]
-            )
-            self.body.append(f"<section {v_attrs}>\n")
-        self.body.append(f"<section {attrs}>\n")
+        pass
 
     def depart_section(self, node: section):
         """End ``section``.
 
         Dedent section level
         """
-        self.section_level -= 1
-        # NOTE:: When level changes 1 to 0, tag is closed by proc of ``_nest_step``.
-        if self.section_level == 0:
-            return
-        # NOTE:: Reveal.js is max section level is 2.
-        if self.section_level > 2:
-            return
-        self.body.append("</section>\n")
+        pass
 
     def visit_comment(self, node: Element):
         """Begin ``comment`` node.
 
         comment node render as speaker note.
         """
-        if self.builder.app.config.revealjs_notes_from_comments:
-            self.body.append('<aside class="notes">\n')
-        else:
-            raise SkipNode
+        pass
 
     def depart_comment(self, node: comment):
         """End ``comment`` node.
 
         Close speaker note.
         """
-        if self.builder.app.config.revealjs_notes_from_comments:
-            self.body.append("</aside>\n")
+        pass
 
     def visit_literal_block(self, node: Element):
         """Begin ``literal_block`` .
 
         Override base method, and open simply ``pre`` and ``code`` tags.
         """
-        # TODO: Add test
-        if "language" not in node:
-            return super().visit_literal_block(node)
-        lang = node["language"]
-        # add section id as data-id if it is exists
-        if "data-id" in node:
-            self.body.append(f'<pre data-id="{node["data-id"]}">')
-        elif isinstance(node.parent, section) and len(node.parent["ids"]):
-            self.body.append(f'<pre data-id="{node.parent["ids"][0]}">')
-        else:
-            self.body.append("<pre>")
-        self.body.append(f'<code data-trim data-noescape class="{lang}"')
-        # use the emphasize-lines directive to create line for line animations
-        if "data-line-numbers" in node:
-            self.body.append(f' data-line-numbers="{node["data-line-numbers"]}"')
-        else:
-            # show line numbers
-            if node["linenos"]:
-                self.body.append(" data-line-numbers")
-        if "data-ln-start-from" in node:
-            self.body.append(f' data-ln-start-from="{node["data-ln-start-from"]}"')
-            if "data-line-numbers" not in node:
-                self.body.append(" data-line-numbers")
-        self.body.append(">")
+        pass
 
     def depart_literal_block(self, node: literal_block):
         """End ``literal_block``.
 
         Override base method, and close begun tags.
         """
-        self.body.append("</code></pre>\n")
+        pass
 
 
 def not_write(self, node):

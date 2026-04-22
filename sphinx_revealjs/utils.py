@@ -27,4 +27,4 @@ def static_resource_uri(src: str, prefix: Optional[str] = None) -> str:
 
 
 def deprecated_message(version: str, frm: str, to: str) -> str:  # noqa: D103
-    return f"DEPRECATED: {frm} will drop by {version}, pleas use {to}"
+    pass

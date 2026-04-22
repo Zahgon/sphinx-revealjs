@@ -26,12 +26,7 @@ class RevealjsEngine:
 
     @classmethod
     def from_version(cls, version: int = 4):  # noqa
-        return cls(
-            version,
-            "revealjs/dist/reveal.js",
-            "revealjs/dist/reveal.css",
-            "revealjs/dist/theme",
-        )
+        pass
 
 
 class RevealjsPlugin:
@@ -70,4 +65,4 @@ class RevealjsProjectContext:
 
     @property
     def script_files(self):  # noqa
-        return [static_resource_uri(self.engine.js_path)] + self._script_files
+        pass

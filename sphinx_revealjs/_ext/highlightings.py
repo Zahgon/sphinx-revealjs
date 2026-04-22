@@ -23,14 +23,7 @@ class RevealjsCodeBlock(CodeBlock):  # noqa: D101
     }
 
     def run(self):  # noqa: D102
-        root: list[nodes.literal_block] = super().run()  # type: ignore[annotation-unchecked]
-        if self.options.get("data-line-numbers"):
-            root[0]["data-line-numbers"] = self.options.get("data-line-numbers")
-        if self.options.get("data-id"):
-            root[0]["data-id"] = self.options.get("data-id")
-        if self.options.get("data-ln-start-from"):
-            root[0]["data-ln-start-from"] = self.options.get("data-ln-start-from")
-        return root
+        pass
 
 
 class RevealjsLiteralInclude(LiteralInclude):
@@ -48,21 +41,8 @@ class RevealjsLiteralInclude(LiteralInclude):
     }
 
     def run(self):  # noqa: D102
-        root: list[nodes.literal_block] = super().run()  # type: ignore[annotation-unchecked]
-        if self.options.get("data-line-numbers"):
-            root[0]["data-line-numbers"] = self.options.get("data-line-numbers")
-        if self.options.get("data-id"):
-            root[0]["data-id"] = self.options.get("data-id")
-        if self.options.get("data-ln-start-from"):
-            root[0]["data-ln-start-from"] = self.options.get("data-ln-start-from")
-        return root
+        pass
 
 
 def setup(app: Sphinx):  # noqa: D103
-    app.add_directive("revealjs-code-block", RevealjsCodeBlock)
-    app.add_directive("revealjs-literalinclude", RevealjsLiteralInclude)
-    return {
-        "version": __version__,
-        "env_version": 2,
-        "parallel_read_safe": True,
-    }
+    pass
